@@ -1,0 +1,297 @@
+/* ===== ОБЩИЙ КОНТЕЙНЕР ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+  color: white;
+}
+
+
+.audio-toggle {
+    position: fixed;
+    bottom: 60px;
+    left: 90px;
+    z-index: 2000;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 0.7em;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+}
+
+.audio-toggle:hover {
+    border-color: white;
+}
+
+.audio-toggle.playing span::before {
+    content: "ON / ";
+}
+
+.audio-toggle:not(.playing) span::before {
+    content: "OFF / ";
+}
+
+
+
+
+
+video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.slider-wrapper {
+  max-width: 900px;
+  width: 100%;
+
+  border-radius: 24px;
+
+  box-shadow: 0 5px 10px -12px rgba(0, 0, 0, 0.8);
+}
+
+/* ===== СЛАЙДЕР КАРТИНОК (ПО ЦЕНТРУ) ===== */
+.slider-images {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto; /* ← Центрирование */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  background: #0f172a;
+}
+
+/* ===== ВЫНОС СТРЕЛОК ЗА ПРЕДЕЛЫ СЛАЙДЕРОВ ===== */
+
+/* 1. Разрешаем стрелкам выходить за пределы слайдеров */
+.slider-images,
+.slider-text {
+  overflow: visible !important;
+}
+
+/* 2. Настройка самих кнопок */
+.slider-images .slick-arrow,
+.slider-text .slick-arrow {
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  border: 1px solid #3b82f6;
+  transition: 0.3s;
+  position: absolute; /* Убеждаемся, что они позиционируются абсолютно */
+}
+
+/* 3. Выносим стрелки влево и вправо за пределы блоков */
+.slider-images .slick-prev,
+.slider-text .slick-prev {
+  left: -60px; /* Отрицательное значение вынесет кнопку влево */
+}
+
+.slider-images .slick-next,
+.slider-text .slick-next {
+  right: -60px; /* Отрицательное значение вынесет кнопку вправо */
+}
+
+/* Дополнительно: центрируем стрелки по вертикали относительно их блоков */
+.slider-images .slick-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.slider-text .slick-arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.slider-images .slick-slide {
+  position: relative;
+}
+
+.slider-images img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== ТЕКСТОВЫЙ СЛАЙДЕР (ВНИЗУ, ТАКОЙ ЖЕ ШИРИНЫ) ===== */
+.slider-text {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto 0; /* ← Центрирование, отступ сверху */
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #3b4a5e;
+  backdrop-filter: blur(8px);
+  min-height: 80px;
+  display: flex !important;
+  align-items: center;
+}
+
+.slider-text .slick-list {
+  width: 100%;
+}
+
+.slider-text .slick-track {
+  display: flex;
+  align-items: center;
+}
+
+.text-block {
+  font-size: 28px;
+  text-align: center;
+  padding: 25px 20px;
+  color: #e2e8f0;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  width: 100%;
+  font-family: "Courier New", monospace;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+/* ===== НАСТРОЙКА СТРЕЛОК ===== */
+.slider-images .slick-arrow,
+.slider-text .slick-arrow {
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  border: 1px solid #3b82f6;
+  transition: 0.3s;
+}
+
+.slider-images .slick-arrow:hover,
+.slider-text .slick-arrow:hover {
+  background: #3b82f6;
+}
+
+.slider-images .slick-arrow::before,
+.slider-text .slick-arrow::before {
+  font-size: 28px;
+  color: white;
+  opacity: 1;
+}
+
+
+
+/* ===== ТОЧКИ ===== */
+.slider-images .slick-dots {
+  bottom: 15px;
+}
+
+.slider-images .slick-dots li button::before {
+  color: white;
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+.slider-images .slick-dots li.slick-active button::before {
+  color: #60a5fa;
+  opacity: 1;
+}
+
+/* ===== НАВОДКА НА ТЕКСТ (ЭФФЕКТ) ===== */
+.text-block::before {
+  content: "📖 ";
+}
+
+.text-block::after {
+  content: " ✨";
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+  .slider-wrapper {
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .slider-images img {
+    height: 300px;
+  }
+
+  .text-block {
+    font-size: 22px;
+    padding: 18px 15px;
+  }
+
+  .slider-images .slick-arrow,
+  .slider-text .slick-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .slider-images .slick-arrow::before,
+  .slider-text .slick-arrow::before {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider-images img {
+    height: 220px;
+  }
+
+  .text-block {
+    font-size: 18px;
+    padding: 15px 12px;
+  }
+
+  .slider-images .slick-dots {
+    bottom: 8px;
+  }
+
+  .slider-images .slick-dots li button::before {
+    font-size: 10px;
+  }
+}
+
+/* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ТЕКСТА ===== */
+.slider-text .slick-slide {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.slider-text .slick-slide.slick-active {
+  opacity: 1;
+}
+
+/* ===== КАСТОМНЫЙ СЧЁТЧИК ===== */
+.slide-counter {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 1.9rem;
+  margin-top: 10px;
+  letter-spacing: 1px;
+  font-family: "Courier New", monospace;
+}
+
+.slide-counter span {
+  color: #0e325e;
+  font-weight: 600;
+}

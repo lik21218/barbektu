@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Синхронизированный Слайдер</title>
+
+    <!-- Подключение CSS для Slick Slider -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <audio id="bg-audio" loop>
+      <source src="images/irbis.mp3" type="audio/mpeg" />
+    </audio>
+
+    <button id="audio-btn" class="audio-toggle">
+      <span>SOUND: OFF</span>
+    </button>
+
+    <video autoplay muted loop>
+      <source src="images/bg.mp4" type="video/mp4" />
+      Ваш браузер не поддерживает видео.
+    </video>
+
+    <div class="slider-wrapper">
+      <!-- Слайдер картинок -->
+      <div class="slider-images">
+        <div><img src="images/1.jpg" alt="1" /></div>
+        <div><img src="images/2.jpg" alt="2" /></div>
+        <div><img src="images/3.jpg" alt="3" /></div>
+        <div><img src="images/4.jpg" alt="4" /></div>
+        <div><img src="images/5.jpg" alt="5" /></div>
+        <div><img src="images/6.jpg" alt="6" /></div>
+        <div><img src="images/7.jpg" alt="7" /></div>
+        <div><img src="images/8.jpg" alt="8" /></div>
+        <div><img src="images/9.jpg" alt="9" /></div>
+        <div><img src="images/10.jpg" alt="10" /></div>
+        <div><img src="images/11.jpg" alt="10" /></div>
+        <div><img src="images/12.jpg" alt="10" /></div>
+        <div><img src="images/13.jpg" alt="10" /></div>
+        <div><img src="images/14.jpg" alt="10" /></div>
+        <div><img src="images/15.jpg" alt="10" /></div>
+      </div>
+
+      <!-- Слайдер текстов -->
+      <div class="slider-text">
+        <div class="text-block">На рассвете</div>
+        <div class="text-block">Выход из логова</div>
+        <div class="text-block">Осмотр территории</div>
+        <div class="text-block">Прыжок через пропасть</div>
+        <div class="text-block">Встреча с беркутом</div>
+        <div class="text-block">Беркут ведёт ирбиса по следу архара</div>
+        <div class="text-block">Погоня за добычей</div>
+        <div class="text-block">Охота вдвоём на архара</div>
+        <div class="text-block">Удачная охота</div>
+        <div class="text-block">Отдых после сытного обеда</div>
+        <div class="text-block">Барс на леднике</div>
+        <div class="text-block">Барс встретил своих малышей</div>
+        <div class="text-block">Барс заботится о молодняке</div>
+        <div class="text-block">на закате семья ирбиса</div>
+        <div class="text-block">
+          Снежный барс и его напарник под Млечным путём
+        </div>
+      </div>
+
+      <!-- Счётчик слайдов -->
+      <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">15</span>
+      </div>
+    </div>
+
+    <!-- Подключение jQuery и Slick Slider JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
